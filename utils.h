@@ -37,5 +37,19 @@ char* get_json_key_value(char *buf, char *key, jsmntok_t* tok, int tokc);
 char* json_array_get_one_str(char *buf, int *n, jsmntok_t **tok);
 int json_get_key_count(char *buf, char *key, jsmntok_t *tok, int tokc);
 char *unescape_str_to_ascii(char *buf, char *code, char c);
+char *skip_prefix(char *str, const char *key);
+
+#ifndef ARRAY_LEN
+#define ARRAY_LEN(X) 	(sizeof(X)/sizeof(X[0]))
+#endif /* ARRAY_LEN*/
+
+#ifndef free_member
+#define free_member(ptr, member)\
+({\
+ if (ptr->member)\
+	free(ptr->member);\
+ ptr->member = NULL;\
+})
+#endif /* free_member */
 
 #endif
