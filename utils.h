@@ -38,6 +38,7 @@ char* json_array_get_one_str(char *buf, int *n, jsmntok_t **tok);
 int json_get_key_count(char *buf, char *key, jsmntok_t *tok, int tokc);
 char *unescape_str_to_ascii(char *buf, char *code, char c);
 char *skip_prefix(char *str, const char *key);
+char* json_get_one_str(char *buf, jsmntok_t **tok);
 
 #ifndef ARRAY_LEN
 #define ARRAY_LEN(X) 	(ssize_t)(sizeof(X)/sizeof(X[0]))
