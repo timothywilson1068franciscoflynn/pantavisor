@@ -63,4 +63,6 @@ struct platform_bundle {
 	struct pv_state *s;
 	struct pv_platform **platform;
 };
+int start_json_parsing_with_action(char *buf, struct json_key_action *jka_arr,
+					jsmntype_t type);
 #endif /* __PARSER_BUNDLE_H__ */
