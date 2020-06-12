@@ -23,6 +23,7 @@
  */
 
 #include "utils.h"
+#include <string.h>
 
 struct blkid_info {
 	char *fstype;
