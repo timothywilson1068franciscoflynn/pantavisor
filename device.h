@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018 Pantacor Ltd.
+ * Copyright (c) 2018-2021 Pantacor Ltd.
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -31,22 +31,13 @@ struct pv_device {
     char *nick;
     char *owner;
     char *prn;
-    struct dl_list usermeta_list; // pv_usermeta
-    struct dl_list devmeta_list; // pv_devmeta
 };
 
-int pv_device_factory_meta(struct pantavisor *pv);
-bool pv_device_factory_meta_done(struct pantavisor *pv);
-
-int pv_device_update_usermeta(struct pantavisor *pv, char *buf);
 bool pv_device_push_logs_activated(struct pantavisor *pv);
 int pv_device_capture_logs_activated(struct pantavisor *pv);
 bool pv_device_use_updater_tmp_objects(struct pantavisor *pv);
 int pv_device_get_gc_reserved(struct pantavisor *pv);
 int pv_device_get_gc_threshold(struct pantavisor *pv);
-
-int pv_device_parse_devmeta(struct pantavisor *pv);
-int pv_device_upload_devmeta(struct pantavisor *pv);
 
 void pv_device_remove(struct pantavisor *pv);
 
