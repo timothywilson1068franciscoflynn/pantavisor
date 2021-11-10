@@ -20,7 +20,6 @@
  * SOFTWARE.
  */
 
-#include <time.h>
 #include <libgen.h>
 #include <stdio.h>
 #include <stdlib.h>
