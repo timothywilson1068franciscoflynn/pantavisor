@@ -23,6 +23,9 @@
 #define PV_PANTAHUB_H
 
 #define DEVICE_TOKEN_FMT	"Pantahub-Devices-Auto-Token-V1: %s"
+
+#include <time.h>
+
 #include "pantavisor.h"
 
 struct pv_connection {
