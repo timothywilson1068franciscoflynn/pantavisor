@@ -27,7 +27,6 @@
 #ifndef PV_LOG_H
 #define PV_LOG_H
 
-#include "utils/list.h"
 #include "pantavisor.h"
 
 void exit_error(int err, char *msg);
@@ -41,16 +40,9 @@ enum log_level {
 	ALL	// 5
 };
 
-struct log_buffer {
-	char *buf;
-	int size;
-	struct dl_list free_list;
-};
-
 #define LOG_NAME		"pantavisor.log"
 #define ERROR_DIR		"error"
 
-#define __put_buf_back__ 	__cleanup__(__put_log_buff)
 
 #define JSON_FORMAT	"{ \"tsec\": %"PRId64", \"tnano\": %"PRId32", \"lvl\": \"%s\", \"src\": \"%s\", \"msg\": \"%s\" }"
 
@@ -71,12 +63,4 @@ void __log(char *module, int level, const char *fmt, ...);
  * Don't free the return value!
  */
 const char *pv_log_level_name(int level);
-struct log_buffer* pv_log_get_buffer(bool large);
-void pv_log_put_buffer(struct log_buffer*);
-static void __put_log_buff(struct log_buffer **log_buf)
-{
-	if (*log_buf) {
-		pv_log_put_buffer(*log_buf);
-	}
-}
 #endif
