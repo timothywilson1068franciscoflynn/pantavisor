@@ -46,6 +46,7 @@
 int get_endian(void);
 int get_dt_model(char *buf, int buflen);
 int get_cpu_model(char *buf, int buflen);
-void kill_child_process(pid_t pid);
+void pv_system_kill_lenient(pid_t pid);
+void pv_system_kill_force(pid_t pid);
 
 #endif // UTILS_SYSTEM_H
