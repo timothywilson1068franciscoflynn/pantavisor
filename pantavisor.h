@@ -25,8 +25,7 @@
 #include <stdbool.h>
 
 #include "config.h"
-
-#include "utils/system.h"
+#include "cgroup.h"
 
 #define RUNLEVEL_DATA 0
 #define RUNLEVEL_ROOT 1
