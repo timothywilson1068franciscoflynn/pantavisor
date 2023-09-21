@@ -36,7 +36,7 @@
 
 static char *create_dir(const struct logserver_log *log, bool is_pv)
 {
-	if (!log->rev) {
+	if (!log->running_rev) {
 		WARN_ONCE(
 			"Log with no revision (null) arrives to filetree output: %s",
 			log->data.buf);
@@ -44,7 +44,7 @@ static char *create_dir(const struct logserver_log *log, bool is_pv)
 	}
 
 	char path[PATH_MAX];
-	pv_paths_pv_log_file(path, sizeof(path), log->rev, log->plat,
+	pv_paths_pv_log_file(path, sizeof(path), log->running_rev, log->plat,
 			     is_pv ? "pantavisor.log" : log->src);
 
 	char *dup_path = strdup(path);
