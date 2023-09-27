@@ -23,28 +23,9 @@
 #define PV_VOLUMES_H
 
 #include "utils/list.h"
+#include "disks.h"
 
 #include <stdbool.h>
-
-typedef enum {
-	DISK_UNKNOWN,
-	DISK_DIR,
-	DISK_DM_CRYPT_VERSATILE,
-	DISK_DM_CRYPT_CAAM,
-	DISK_DM_CRYPT_DCP
-} pv_disk_t;
-
-struct pv_disk {
-	char *name;
-	pv_disk_t type;
-	char *path;
-	char *uuid;
-	char *options;
-	bool def;
-	bool mounted;
-
-	struct dl_list list; // pv_disk
-};
 
 typedef enum {
 	VOL_LOOPIMG,
@@ -69,10 +50,6 @@ struct pv_volume {
 };
 
 void pv_volume_free(struct pv_volume *v);
-
-struct pv_disk *pv_disk_add(struct pv_state *s);
-int pv_disks_umount_all(struct pv_state *s);
-void pv_disks_empty(struct pv_state *s);
 
 struct pv_volume *pv_volume_add_with_disk(struct pv_state *s, char *name,
 					  char *disk);
