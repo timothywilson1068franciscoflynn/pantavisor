@@ -41,6 +41,10 @@ int pv_logserver_send_vlog(bool is_platform, char *platform, char *src,
 
 void pv_logserver_reload(void);
 void pv_logserver_stop(void);
+
+void pv_logserver_start_update(const char *rev);
+void pv_logserver_stop_update(const char *rev);
+
 int pv_logserver_subscribe_fd(int fd, const char *platform, const char *src,
 			      int loglevel);
 int pv_logserver_unsubscribe_fd(const char *platform, const char *src);
