@@ -23,7 +23,7 @@
 #define PV_VOLUMES_H
 
 #include "utils/list.h"
-#include "disks.h"
+#include "disk/disk.h"
 
 #include <stdbool.h>
 
