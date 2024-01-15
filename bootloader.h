@@ -23,14 +23,21 @@
 #define PV_BOOTLOADER_H
 
 #include <stdbool.h>
+#include "updater.h"
 
 struct bl_ops {
 	int (*init)(void);
+
+	/* old primitive semantic */
 	int (*set_env_key)(char *key, char *value);
 	int (*unset_env_key)(char *key);
 	char *(*get_env_key)(char *key);
 	int (*flush_env)(void);
-	int (*install_kernel)(char *path);
+
+	/* new semantic */
+	int (*install_update)(struct pv_update *update);
+	int (*commit_update)();
+	int (*fail_update)(struct pv_update *update);
 };
 
 void pv_bootloader_print(void);
@@ -45,6 +52,10 @@ bool pv_bootloader_trying_update(void);
 int pv_bootloader_set_installed(char *rev);
 int pv_bootloader_set_commited(char *rev);
 int pv_bootloader_set_failed(void);
+
+int pv_bootloader_install_update(struct pv_update *update);
+int pv_bootloader_commit_update(void);
+int pv_bootloader_fail_update(struct pv_update *update);
 
 void pv_bootloader_remove(void);
 
